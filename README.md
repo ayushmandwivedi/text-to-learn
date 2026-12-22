@@ -107,6 +107,10 @@ See [docs/milestone-6.md](docs/milestone-6.md) for structured lesson block compo
 
 See [docs/milestone-7.md](docs/milestone-7.md) for route and loading behavior.
 
+## Milestone 8 - AI Generation
+
+See [docs/milestone-8.md](docs/milestone-8.md) for prompt design and generation APIs.
+
 ## Milestone 1 Status
 
 The first milestone establishes the concept, user journey, feature scope, routes, core components, and technical architecture. See [docs/milestone-1.md](docs/milestone-1.md) for the complete planning baseline.

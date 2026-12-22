@@ -394,6 +394,42 @@ input {
   color: #fca5a5;
 }
 
+.course-preview {
+  margin-top: 28px;
+  border: 1px solid #30394d;
+  border-radius: 14px;
+  padding: 24px;
+  background: #111827;
+}
+
+.course-preview h2 {
+  margin: 6px 0 10px;
+  font-size: 2rem;
+}
+
+.preview-module {
+  margin-top: 16px;
+  border-top: 1px solid #30394d;
+  padding-top: 14px;
+}
+
+.preview-module h3 {
+  margin-bottom: 8px;
+}
+
+.preview-module ol {
+  margin: 0;
+  padding-left: 22px;
+  color: #cbd2e2;
+  line-height: 1.8;
+}
+
+.generation-note {
+  margin: 18px 0 0;
+  color: #fbbf24;
+  font-size: 0.88rem;
+}
+
 .empty-lesson {
   margin-top: 24px;
   border: 1px dashed #30394d;

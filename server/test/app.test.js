@@ -7,6 +7,7 @@ const app = require("../src/app");
 const Course = require("../src/models/Course");
 const Module = require("../src/models/Module");
 const Lesson = require("../src/models/Lesson");
+const aiService = require("../src/services/aiService");
 
 async function request(path) {
   const server = app.listen(0);
@@ -61,4 +62,24 @@ test("lesson schema supports structured content and defaults enrichment off", as
   await lesson.validate();
   assert.equal(lesson.isEnriched, false);
   assert.equal(lesson.content[0].type, "heading");
+});
+
+test("course prompt requires a topic and strict JSON output", () => {
+  const prompt = aiService.generateCoursePrompt("React Hooks");
+  assert.match(prompt, /React Hooks/);
+  assert.match(prompt, /raw JSON only/);
+  assert.match(prompt, /3 to 6 modules/);
+});
+
+test("course validator accepts 3 modules with 3 to 5 lessons", () => {
+  const course = aiService.generateCourse;
+  assert.equal(typeof course, "function");
+  aiService.validateCourseOutline({
+    title: "Test",
+    modules: [
+      { title: "A", lessons: [{ title: "A1" }, { title: "A2" }, { title: "A3" }] },
+      { title: "B", lessons: [{ title: "B1" }, { title: "B2" }, { title: "B3" }] },
+      { title: "C", lessons: [{ title: "C1" }, { title: "C2" }, { title: "C3" }] }
+    ]
+  });
 });
