@@ -72,6 +72,21 @@ project-root/
 12. Render and Vercel deployment
 13. Showcase and documentation
 
+## Milestone 2 - Backend
+
+See [docs/milestone-2.md](docs/milestone-2.md) for the backend milestone details.
+
+The Express backend is located in `server/`. Start it locally with:
+
+```bash
+cd server
+npm install
+cp .env.example .env
+npm run dev
+```
+
+The API health check is available at `GET /api/health`.
+
 ## Milestone 1 Status
 
 The first milestone establishes the concept, user journey, feature scope, routes, core components, and technical architecture. See [docs/milestone-1.md](docs/milestone-1.md) for the complete planning baseline.
