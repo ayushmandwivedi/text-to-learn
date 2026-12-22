@@ -127,6 +127,44 @@ See [docs/milestone-11.md](docs/milestone-11.md) for lesson PDF download.
 
 See [docs/milestone-12.md](docs/milestone-12.md) for Render, Vercel, and CI/CD setup.
 
+## Milestone 13 - Showcase
+
+See [docs/milestone-13.md](docs/milestone-13.md) for documentation, demo, and resume integration.
+
+## Architecture
+
+```text
+React/Vite client
+  -> React Router + Auth0
+  -> Express REST API
+  -> Mongoose/MongoDB
+  -> Gemini, YouTube, and TTS integrations
+```
+
+## Local Setup
+
+### Backend
+
+```bash
+cd server
+npm install
+cp .env.example .env
+npm test
+npm run dev
+```
+
+### Frontend
+
+```bash
+cd client
+npm install
+cp .env.example .env
+npm run dev
+npm run build
+```
+
+Set real Auth0, MongoDB, Gemini, and YouTube values before enabling external integrations.
+
 ## Milestone 1 Status
 
 The first milestone establishes the concept, user journey, feature scope, routes, core components, and technical architecture. See [docs/milestone-1.md](docs/milestone-1.md) for the complete planning baseline.
