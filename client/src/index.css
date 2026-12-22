@@ -475,6 +475,38 @@ input {
   color: #fca5a5;
 }
 
+.lesson-export-surface {
+  color: #e5e7eb;
+  background: #111827;
+}
+
+.pdf-exporter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.pdf-exporter button {
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: #6d5dfc;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pdf-exporter button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.pdf-exporter p {
+  margin: 0;
+  color: #fca5a5;
+}
+
 .empty-lesson {
   margin-top: 24px;
   border: 1px dashed #30394d;

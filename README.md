@@ -119,6 +119,10 @@ See [docs/milestone-9.md](docs/milestone-9.md) for video search and embedding.
 
 See [docs/milestone-10.md](docs/milestone-10.md) for translation and text-to-speech.
 
+## Milestone 11 - PDF Export
+
+See [docs/milestone-11.md](docs/milestone-11.md) for lesson PDF download.
+
 ## Milestone 1 Status
 
 The first milestone establishes the concept, user journey, feature scope, routes, core components, and technical architecture. See [docs/milestone-1.md](docs/milestone-1.md) for the complete planning baseline.

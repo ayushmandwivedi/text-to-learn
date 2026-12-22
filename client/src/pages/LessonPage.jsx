@@ -1,10 +1,14 @@
+import { useRef } from "react";
+
 import { useParams } from "react-router-dom";
 
 import LessonRenderer from "../components/LessonRenderer";
 import HinglishAudioPlayer from "../components/HinglishAudioPlayer";
+import LessonPDFExporter from "../components/LessonPDFExporter";
 
 export default function LessonPage() {
   const { courseId, moduleIndex, lessonIndex } = useParams();
+  const exportRef = useRef(null);
   const sampleContent = [
     { type: "heading", level: 2, text: "Lesson overview" },
     {
@@ -36,7 +40,13 @@ export default function LessonPage() {
       <p>
         Course <code>{courseId}</code>, module {Number(moduleIndex) + 1}.
       </p>
-      <LessonRenderer content={sampleContent} />
+      <div ref={exportRef} className="lesson-export-surface">
+        <LessonRenderer content={sampleContent} />
+      </div>
+      <LessonPDFExporter
+        targetRef={exportRef}
+        filename={`lesson-${courseId}-${Number(moduleIndex) + 1}-${Number(lessonIndex) + 1}.pdf`}
+      />
       <HinglishAudioPlayer
         text={sampleContent
           .filter((block) => block.type === "heading" || block.type === "paragraph")
