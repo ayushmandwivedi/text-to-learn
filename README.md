@@ -87,6 +87,10 @@ npm run dev
 
 The API health check is available at `GET /api/health`.
 
+## Milestone 3 - Frontend
+
+See [docs/milestone-3.md](docs/milestone-3.md) for the frontend setup details.
+
 ## Milestone 1 Status
 
 The first milestone establishes the concept, user journey, feature scope, routes, core components, and technical architecture. See [docs/milestone-1.md](docs/milestone-1.md) for the complete planning baseline.
