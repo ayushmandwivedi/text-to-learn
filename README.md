@@ -99,6 +99,10 @@ See [docs/milestone-4.md](docs/milestone-4.md) for the Auth0 integration details
 
 See [docs/milestone-5.md](docs/milestone-5.md) for course, module, and lesson relationships.
 
+## Milestone 6 - Lesson Rendering
+
+See [docs/milestone-6.md](docs/milestone-6.md) for structured lesson block components.
+
 ## Milestone 1 Status
 
 The first milestone establishes the concept, user journey, feature scope, routes, core components, and technical architecture. See [docs/milestone-1.md](docs/milestone-1.md) for the complete planning baseline.

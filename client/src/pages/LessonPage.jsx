@@ -1,7 +1,33 @@
 import { useParams } from "react-router-dom";
 
+import LessonRenderer from "../components/LessonRenderer";
+
 export default function LessonPage() {
   const { courseId, moduleIndex, lessonIndex } = useParams();
+  const sampleContent = [
+    { type: "heading", level: 2, text: "Lesson overview" },
+    {
+      type: "paragraph",
+      text: "This lesson introduces the generated learning sequence. Once AI generation is connected, this content will come directly from the lesson JSON."
+    },
+    {
+      type: "code",
+      language: "javascript",
+      text: "const lesson = \"Text to Learn\";\nconsole.log(lesson);"
+    },
+    { type: "video", query: "Structured online course lesson tutorial" },
+    {
+      type: "mcq",
+      question: "What is the purpose of a structured lesson?",
+      options: [
+        "To present information in a logical sequence",
+        "To remove all examples",
+        "To hide lesson objectives"
+      ],
+      answer: 0,
+      explanation: "A structured lesson organizes concepts progressively."
+    }
+  ];
   return (
     <section className="page-card">
       <p className="eyebrow">Lesson viewer</p>
@@ -9,7 +35,7 @@ export default function LessonPage() {
       <p>
         Course <code>{courseId}</code>, module {Number(moduleIndex) + 1}.
       </p>
-      <p>Structured lesson blocks will be rendered in Milestone 6.</p>
+      <LessonRenderer content={sampleContent} />
     </section>
   );
 }
