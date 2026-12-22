@@ -123,6 +123,10 @@ See [docs/milestone-10.md](docs/milestone-10.md) for translation and text-to-spe
 
 See [docs/milestone-11.md](docs/milestone-11.md) for lesson PDF download.
 
+## Milestone 12 - Deployment
+
+See [docs/milestone-12.md](docs/milestone-12.md) for Render, Vercel, and CI/CD setup.
+
 ## Milestone 1 Status
 
 The first milestone establishes the concept, user journey, feature scope, routes, core components, and technical architecture. See [docs/milestone-1.md](docs/milestone-1.md) for the complete planning baseline.
