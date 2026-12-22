@@ -83,3 +83,16 @@ test("course validator accepts 3 modules with 3 to 5 lessons", () => {
     ]
   });
 });
+
+test("youtube endpoint requires a search query", async () => {
+  const response = await request("/api/youtube");
+  assert.equal(response.status, 400);
+  assert.equal(response.body.error.status, 400);
+});
+
+test("youtube endpoint reports missing API key clearly", async () => {
+  delete process.env.YOUTUBE_API_KEY;
+  const response = await request("/api/youtube?query=react%20hooks");
+  assert.equal(response.status, 503);
+  assert.match(response.body.error.message, /YOUTUBE_API_KEY/);
+});

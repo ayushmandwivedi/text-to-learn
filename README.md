@@ -111,6 +111,10 @@ See [docs/milestone-7.md](docs/milestone-7.md) for route and loading behavior.
 
 See [docs/milestone-8.md](docs/milestone-8.md) for prompt design and generation APIs.
 
+## Milestone 9 - YouTube Integration
+
+See [docs/milestone-9.md](docs/milestone-9.md) for video search and embedding.
+
 ## Milestone 1 Status
 
 The first milestone establishes the concept, user journey, feature scope, routes, core components, and technical architecture. See [docs/milestone-1.md](docs/milestone-1.md) for the complete planning baseline.
