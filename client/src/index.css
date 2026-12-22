@@ -114,6 +114,11 @@ input {
   cursor: pointer;
 }
 
+.primary-link {
+  border: 0;
+  cursor: pointer;
+}
+
 .app-content {
   min-height: calc(100vh - 76px);
   padding: 48px;
