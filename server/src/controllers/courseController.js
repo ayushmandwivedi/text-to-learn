@@ -7,6 +7,11 @@ exports.listCourses = asyncHandler(async (req, res) => {
   res.status(200).json({ data: courses });
 });
 
+exports.listUserCourses = asyncHandler(async (req, res) => {
+  const courses = await Course.find({ creator: req.user.sub }).sort({ createdAt: -1 });
+  res.status(200).json({ data: courses });
+});
+
 exports.getCourse = asyncHandler(async (req, res) => {
   const course = await Course.findById(req.params.id).populate({
     path: "modules",
@@ -19,7 +24,10 @@ exports.getCourse = asyncHandler(async (req, res) => {
 });
 
 exports.createCourse = asyncHandler(async (req, res) => {
-  const course = await Course.create(req.body);
+  const course = await Course.create({
+    ...req.body,
+    creator: req.user?.sub || req.body.creator
+  });
   res.status(201).json({ data: course });
 });
 

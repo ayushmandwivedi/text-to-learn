@@ -109,6 +109,11 @@ input {
   font-weight: 700;
 }
 
+.login-link {
+  border: 0;
+  cursor: pointer;
+}
+
 .app-content {
   min-height: calc(100vh - 76px);
   padding: 48px;

@@ -91,6 +91,10 @@ The API health check is available at `GET /api/health`.
 
 See [docs/milestone-3.md](docs/milestone-3.md) for the frontend setup details.
 
+## Milestone 4 - Authentication
+
+See [docs/milestone-4.md](docs/milestone-4.md) for the Auth0 integration details.
+
 ## Milestone 1 Status
 
 The first milestone establishes the concept, user journey, feature scope, routes, core components, and technical architecture. See [docs/milestone-1.md](docs/milestone-1.md) for the complete planning baseline.

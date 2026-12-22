@@ -6,11 +6,12 @@ const {
   updateLesson
 } = require("../controllers/lessonController");
 const { validateObjectId } = require("../middlewares/validateObjectId");
+const { verifyAccessToken, attachUser } = require("../middlewares/auth0");
 
 const router = express.Router();
 
-router.post("/", createLesson);
+router.post("/", verifyAccessToken, attachUser, createLesson);
 router.get("/:id", validateObjectId, getLesson);
-router.patch("/:id", validateObjectId, updateLesson);
+router.patch("/:id", verifyAccessToken, attachUser, validateObjectId, updateLesson);
 
 module.exports = router;
