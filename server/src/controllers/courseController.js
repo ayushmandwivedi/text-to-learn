@@ -1,4 +1,6 @@
 const Course = require("../models/Course");
+const Module = require("../models/Module");
+const Lesson = require("../models/Lesson");
 const { asyncHandler } = require("../utils/asyncHandler");
 const { HttpError } = require("../utils/HttpError");
 
@@ -43,9 +45,13 @@ exports.updateCourse = asyncHandler(async (req, res) => {
 });
 
 exports.deleteCourse = asyncHandler(async (req, res) => {
-  const course = await Course.findByIdAndDelete(req.params.id);
+  const course = await Course.findById(req.params.id);
   if (!course) {
     throw new HttpError(404, "Course not found");
   }
+  const moduleIds = await Module.find({ course: course._id }).distinct("_id");
+  await Lesson.deleteMany({ module: { $in: moduleIds } });
+  await Module.deleteMany({ course: course._id });
+  await course.deleteOne();
   res.status(204).send();
 });

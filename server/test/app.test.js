@@ -4,6 +4,9 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 
 const app = require("../src/app");
+const Course = require("../src/models/Course");
+const Module = require("../src/models/Module");
+const Lesson = require("../src/models/Lesson");
 
 async function request(path) {
   const server = app.listen(0);
@@ -34,4 +37,28 @@ test("unknown API route returns JSON 404", async () => {
   const response = await request("/api/not-a-route");
   assert.equal(response.status, 404);
   assert.equal(response.body.error.status, 404);
+});
+
+test("course schema requires title and creator", async () => {
+  const course = new Course({ description: "Test" });
+  const error = await course.validate().catch((validationError) => validationError);
+  assert.equal(error.errors.title.kind, "required");
+  assert.equal(error.errors.creator.kind, "required");
+});
+
+test("module schema requires title and course", async () => {
+  const module = new Module({});
+  const error = await module.validate().catch((validationError) => validationError);
+  assert.equal(error.errors.title.kind, "required");
+  assert.equal(error.errors.course.kind, "required");
+});
+
+test("lesson schema supports structured content and defaults enrichment off", async () => {
+  const lesson = new Lesson({
+    title: "What is AI?",
+    content: [{ type: "heading", text: "Introduction" }]
+  });
+  await lesson.validate();
+  assert.equal(lesson.isEnriched, false);
+  assert.equal(lesson.content[0].type, "heading");
 });

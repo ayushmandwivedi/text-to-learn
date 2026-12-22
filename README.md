@@ -95,6 +95,10 @@ See [docs/milestone-3.md](docs/milestone-3.md) for the frontend setup details.
 
 See [docs/milestone-4.md](docs/milestone-4.md) for the Auth0 integration details.
 
+## Milestone 5 - Database Schema
+
+See [docs/milestone-5.md](docs/milestone-5.md) for course, module, and lesson relationships.
+
 ## Milestone 1 Status
 
 The first milestone establishes the concept, user journey, feature scope, routes, core components, and technical architecture. See [docs/milestone-1.md](docs/milestone-1.md) for the complete planning baseline.

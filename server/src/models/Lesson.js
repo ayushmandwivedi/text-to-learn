@@ -2,7 +2,7 @@ const mongoose = require("mongoose");
 
 const lessonSchema = new mongoose.Schema(
   {
-    title: { type: String, required: true, trim: true },
+    title: { type: String, required: true, trim: true, maxlength: 200 },
     objectives: [{ type: String, trim: true }],
     content: {
       type: [mongoose.Schema.Types.Mixed],
