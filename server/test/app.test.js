@@ -9,13 +9,13 @@ const Module = require("../src/models/Module");
 const Lesson = require("../src/models/Lesson");
 const aiService = require("../src/services/aiService");
 
-async function request(path) {
+async function request(path, options = {}) {
   const server = app.listen(0);
   await new Promise((resolve) => server.once("listening", resolve));
   const address = server.address();
 
   try {
-    const response = await fetch(`http://127.0.0.1:${address.port}${path}`);
+    const response = await fetch(`http://127.0.0.1:${address.port}${path}`, options);
     return {
       status: response.status,
       body: await response.json()
@@ -95,4 +95,14 @@ test("youtube endpoint reports missing API key clearly", async () => {
   const response = await request("/api/youtube?query=react%20hooks");
   assert.equal(response.status, 503);
   assert.match(response.body.error.message, /YOUTUBE_API_KEY/);
+});
+
+test("tts endpoint requires lesson text", async () => {
+  const response = await request("/api/tts", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({})
+  });
+  assert.equal(response.status, 400);
+  assert.match(response.body.error.message, /text is required/);
 });

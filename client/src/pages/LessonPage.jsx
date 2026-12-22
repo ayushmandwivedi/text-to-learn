@@ -1,6 +1,7 @@
 import { useParams } from "react-router-dom";
 
 import LessonRenderer from "../components/LessonRenderer";
+import HinglishAudioPlayer from "../components/HinglishAudioPlayer";
 
 export default function LessonPage() {
   const { courseId, moduleIndex, lessonIndex } = useParams();
@@ -36,6 +37,12 @@ export default function LessonPage() {
         Course <code>{courseId}</code>, module {Number(moduleIndex) + 1}.
       </p>
       <LessonRenderer content={sampleContent} />
+      <HinglishAudioPlayer
+        text={sampleContent
+          .filter((block) => block.type === "heading" || block.type === "paragraph")
+          .map((block) => block.text)
+          .join(" ")}
+      />
     </section>
   );
 }

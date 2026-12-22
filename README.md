@@ -115,6 +115,10 @@ See [docs/milestone-8.md](docs/milestone-8.md) for prompt design and generation 
 
 See [docs/milestone-9.md](docs/milestone-9.md) for video search and embedding.
 
+## Milestone 10 - Hinglish Audio
+
+See [docs/milestone-10.md](docs/milestone-10.md) for translation and text-to-speech.
+
 ## Milestone 1 Status
 
 The first milestone establishes the concept, user journey, feature scope, routes, core components, and technical architecture. See [docs/milestone-1.md](docs/milestone-1.md) for the complete planning baseline.
