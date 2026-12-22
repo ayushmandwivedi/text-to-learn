@@ -1,0 +1,77 @@
+# Text to Learn
+
+Text to Learn is a full-stack AI-powered course generator that turns a free-form learning topic into a structured, multi-module course.
+
+## Vision
+
+Users provide a topic such as "Intro to React Hooks" or "Basics of Copyright Law". The application generates:
+
+- A course title and description
+- 3-6 modules with 3-5 lessons each
+- Lesson objectives and structured lesson content
+- Readings, code examples, videos, and multiple-choice quizzes
+- Saved courses associated with authenticated users
+- Hinglish narration and downloadable PDF lessons
+
+## Product Flow
+
+1. A user enters a topic on the home page.
+2. The backend generates a course outline.
+3. Each lesson is generated as structured JSON content.
+4. The lesson page renders text, code, videos, and quizzes.
+5. The user can save the course, listen to a Hinglish explanation, or download the lesson as PDF.
+
+## Planned User Routes
+
+- `/` - Course listing, creation prompt, and saved courses
+- `/login` - Auth0 login entry
+- `/signup` - Auth0 signup entry
+- `/course/:id` - Course overview and module navigation
+- `/courses/:courseId/module/:moduleIndex/lesson/:lessonIndex` - Lesson viewer
+
+## Architecture
+
+```text
+project-root/
+├── client/   # React + Vite frontend
+└── server/   # Node.js + Express backend
+```
+
+## Technology Stack
+
+- Frontend: React, Vite, React Router, Tailwind CSS or Chakra UI
+- Backend: Node.js, Express
+- Database: MongoDB with Mongoose
+- Authentication: Auth0
+- AI: Gemini or OpenAI-compatible text generation
+- Video: YouTube Data API v3
+- Export: html2canvas and jsPDF
+
+## API Design
+
+- `POST /api/generate-course`
+- `POST /api/generate-lesson`
+- `GET /api/youtube?query=...`
+- `POST /api/save-course`
+- `GET /api/user-courses`
+- `POST /api/tts` for Hinglish audio
+
+## Development Roadmap
+
+1. Project conception and prototype
+2. Backend setup
+3. Frontend setup
+4. Auth0 authentication
+5. MongoDB schemas
+6. Structured lesson rendering
+7. React Router and application layout
+8. AI course and lesson generation
+9. YouTube video integration
+10. Hinglish explanation and TTS
+11. PDF export
+12. Render and Vercel deployment
+13. Showcase and documentation
+
+## Milestone 1 Status
+
+The first milestone establishes the concept, user journey, feature scope, routes, core components, and technical architecture. See [docs/milestone-1.md](docs/milestone-1.md) for the complete planning baseline.
